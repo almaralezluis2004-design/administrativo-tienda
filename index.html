@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Administración - Tienda Liseth</title>
+
+    <link
+        rel="stylesheet"
+        href="admin.css"
+    >
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="./imagenes/logo.png"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================= -->
+    <!-- LOGIN -->
+    <!-- ============================= -->
+
+    <div
+        id="login-container"
+        class="login-container"
+    >
+
+        <div class="login-box">
+
+            <h1>
+                🔐 Panel Administrativo
+            </h1>
+
+            <p>
+                Inicia sesión para administrar la tienda
+            </p>
+
+
+            <form id="login-form">
+
+
+                <label for="email">
+                    Correo electrónico
+                </label>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Correo electrónico"
+                    required
+                >
+
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Contraseña"
+                    required
+                >
+
+
+                <button type="submit">
+
+                    🔐 Iniciar sesión
+
+                </button>
+
+
+            </form>
+
+
+            <p id="login-message"></p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- PANEL ADMINISTRATIVO -->
+    <!-- ============================= -->
+
+    <div
+        id="admin-panel"
+        class="admin-panel"
+        style="display: none;"
+    >
+
+
+        <!-- ============================= -->
+        <!-- CABECERA -->
+        <!-- ============================= -->
+
+        <header class="admin-header">
+
+
+            <div>
+
+                <h1>
+                    🛍️ Administración
+                </h1>
+
+                <p>
+                    Gestión de productos
+                </p>
+
+            </div>
+
+
+            <button id="btn-cerrar-sesion">
+
+                Cerrar sesión
+
+            </button>
+
+
+        </header>
+
+
+
+        <!-- ============================= -->
+        <!-- CONTENIDO -->
+        <!-- ============================= -->
+
+        <main class="admin-content">
+
+
+            <div class="admin-top">
+
+
+                <h2>
+                    Productos
+                </h2>
+
+
+                <button id="btn-nuevo-producto">
+
+                    ➕ Nuevo producto
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- LISTA DE PRODUCTOS -->
+            <!-- ============================= -->
+
+            <div id="lista-admin-productos">
+
+                <p>
+                    Cargando productos...
+                </p>
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- FORMULARIO PRODUCTO -->
+    <!-- ============================= -->
+
+    <div
+        id="modal-producto"
+        class="modal"
+        style="display: none;"
+    >
+
+
+        <div class="modal-contenido">
+
+
+            <!-- CERRAR MODAL -->
+
+            <button
+                id="btn-cerrar-modal"
+                class="cerrar-modal"
+            >
+
+                ✕
+
+            </button>
+
+
+            <h2 id="titulo-formulario">
+
+                Nuevo producto
+
+            </h2>
+
+
+
+            <form id="producto-form">
+
+
+                <!-- ID OCULTO -->
+
+                <input
+                    type="hidden"
+                    id="producto-id"
+                >
+
+
+
+                <!-- ============================= -->
+                <!-- NOMBRE -->
+                <!-- ============================= -->
+
+                <label for="producto-nombre">
+
+                    Nombre del producto
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="producto-nombre"
+                    required
+                >
+
+
+
+                <!-- ============================= -->
+                <!-- MARCA -->
+                <!-- ============================= -->
+
+                <label for="producto-marca">
+
+                    Marca
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="producto-marca"
+                    placeholder="Ej: Ésika"
+                >
+
+
+
+                <!-- ============================= -->
+                <!-- GÉNERO -->
+                <!-- ============================= -->
+
+                <label for="producto-genero">
+
+                    Género
+
+                </label>
+
+
+                <select id="producto-genero">
+
+
+                    <option value="mujer">
+
+                        👩 Mujeres
+
+                    </option>
+
+
+                    <option value="hombre">
+
+                        👨 Hombres
+
+                    </option>
+
+
+                    <option value="niños">
+
+                        👶 Niños y Bebés
+
+                    </option>
+
+
+                </select>
+
+
+
+                <!-- ============================= -->
+                <!-- CATEGORÍA -->
+                <!-- ============================= -->
+
+                <label for="producto-categoria">
+
+                    Categoría
+
+                </label>
+
+
+                <select id="producto-categoria">
+
+                    <!--
+                        Las categorías se llenan
+                        automáticamente según
+                        el género seleccionado.
+                    -->
+
+                </select>
+
+
+
+                <!-- ============================= -->
+                <!-- PRECIO -->
+                <!-- ============================= -->
+
+                <label for="producto-precio">
+
+                    Precio
+
+                </label>
+
+
+                <input
+                    type="number"
+                    id="producto-precio"
+                    min="0"
+                    required
+                >
+
+
+
+                <!-- ============================= -->
+                <!-- PRECIO OFERTA -->
+                <!-- ============================= -->
+
+                <label for="producto-precio-oferta">
+
+                    Precio de oferta
+
+                </label>
+
+
+                <input
+                    type="number"
+                    id="producto-precio-oferta"
+                    min="0"
+                >
+
+
+
+                <!-- ============================= -->
+                <!-- OFERTA -->
+                <!-- ============================= -->
+
+                <label class="checkbox-label">
+
+
+                    <input
+                        type="checkbox"
+                        id="producto-en-oferta"
+                    >
+
+
+                    Producto en oferta
+
+
+                </label>
+
+
+
+                <!-- ============================= -->
+                <!-- IMAGEN -->
+                <!-- ============================= -->
+
+                <label for="producto-imagen">
+
+                    Imagen del producto
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="producto-imagen"
+                    accept="image/*"
+                >
+
+
+
+                <!-- ============================= -->
+                <!-- DESCRIPCIÓN -->
+                <!-- ============================= -->
+
+                <label for="producto-descripcion">
+
+                    Descripción
+
+                </label>
+
+
+                <textarea
+                    id="producto-descripcion"
+                    rows="4"
+                    placeholder="Descripción del producto"
+                ></textarea>
+
+
+
+                <!-- ============================= -->
+                <!-- GUARDAR -->
+                <!-- ============================= -->
+
+                <button
+                    type="submit"
+                    class="btn-guardar"
+                >
+
+                    💾 Guardar producto
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <!-- ============================= -->
+
+    <script src="admin.js"></script>
+
+
+
+    <!-- ============================= -->
+    <!-- CATEGORÍAS DINÁMICAS -->
+    <!-- ============================= -->
+
+    <script>
+
+
+        const generoProducto =
+            document.getElementById(
+                "producto-genero"
+            );
+
+
+        const categoriaProducto =
+            document.getElementById(
+                "producto-categoria"
+            );
+
+
+
+        // ==========================================
+        // ACTUALIZAR CATEGORÍAS
+        // ==========================================
+
+        function actualizarCategorias() {
+
+
+            const genero =
+                generoProducto.value;
+
+
+            categoriaProducto.innerHTML = "";
+
+
+
+            // ======================================
+            // MUJERES
+            // ======================================
+
+            if (genero === "mujer") {
+
+
+                categoriaProducto.innerHTML = `
+
+                    <option value="perfumes">
+                        🌸 Colonias y perfumes
+                    </option>
+
+                    <option value="maquillaje">
+                        💄 Maquillaje
+                    </option>
+
+                    <option value="cremas">
+                        🧴 Cremas
+                    </option>
+
+                    <option value="shampoo">
+                        🫧 Shampoo
+                    </option>
+
+                    <option value="cuidado">
+                        🧼 Cuidado personal
+                    </option>
+
+                `;
+
+            }
+
+
+
+            // ======================================
+            // HOMBRES
+            // ======================================
+
+            else if (genero === "hombre") {
+
+
+                categoriaProducto.innerHTML = `
+
+                    <option value="perfumes">
+                        🌸 Colonias y perfumes
+                    </option>
+
+                    <option value="shampoo">
+                        🫧 Shampoo
+                    </option>
+
+                    <option value="cremas">
+                        🧴 Cremas
+                    </option>
+
+                    <option value="cuidado">
+                        🧼 Cuidado personal
+                    </option>
+
+                `;
+
+            }
+
+
+
+            // ======================================
+            // NIÑOS Y BEBÉS
+            // ======================================
+
+            else if (genero === "niños") {
+
+
+                categoriaProducto.innerHTML = `
+
+                    <option value="perfumes">
+                        🌸 Colonias
+                    </option>
+
+                    <option value="shampoo">
+                        🫧 Shampoo
+                    </option>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // CAMBIO DE GÉNERO
+        // ==========================================
+
+        generoProducto.addEventListener(
+            "change",
+            actualizarCategorias
+        );
+
+
+
+        // ==========================================
+        // CARGAR CATEGORÍAS AL ABRIR
+        // ==========================================
+
+        actualizarCategorias();
+
+
+    </script>
+
+
+</body>
+
+</html>
